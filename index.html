@@ -1,0 +1,2244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Pembelajaran Game Edukasi Fotosintesis - SDN Rejosari Surakarta</title>
+  <style>
+    /* =========================================================
+       1. TEMA WARNA & SISTEM DESAIN (ZERO EMOJI, PRO CLEAN)
+       ========================================================= */
+    :root {
+      --emerald-green: #10b981;
+      --forest-green: #047857;
+      --deep-forest: #064e3b;
+      --mint-bg: #ecfdf5;
+      
+      --sky-blue: #0ea5e9;
+      --deep-blue: #0369a1;
+      --ice-blue: #f0f9ff;
+      
+      --amber-gold: #f59e0b;
+      --dark-gold: #d97706;
+      --danger-red: #ef4444;
+      --dark-red: #b91c1c;
+      
+      --slate-dark: #1e293b;
+      --slate-text: #334155;
+      --slate-muted: #64748b;
+      --slate-border: #cbd5e1;
+      
+      --card-white: rgba(255, 255, 255, 0.96);
+      --glass-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.8);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      background: linear-gradient(145deg, #38bdf8 0%, #34d399 50%, #10b981 100%);
+      min-height: 100vh;
+      color: var(--slate-text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    /* Container Aplikasi Utama */
+    #app-container {
+      width: 100%;
+      max-width: 1020px;
+      background: var(--card-white);
+      border-radius: 24px;
+      box-shadow: var(--glass-shadow);
+      padding: 24px 30px;
+      margin: 10px auto;
+      min-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    @media (max-width: 650px) {
+      #app-container {
+        padding: 16px 14px;
+        border-radius: 18px;
+      }
+    }
+
+    /* Header & Branding Institusi */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #e2e8f0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--forest-green);
+      line-height: 1.2;
+      letter-spacing: -0.2px;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--dark-gold), var(--amber-gold));
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 12px;
+      margin-top: 3px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Tombol Navigasi 3D Rounded Empuk */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      font-size: 1rem;
+      font-weight: 800;
+      border-radius: 16px;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s ease;
+      position: relative;
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      color: white;
+      box-shadow: 0 5px 0 #047857, 0 8px 15px rgba(16, 185, 129, 0.3);
+    }
+    .btn-green:hover { background: linear-gradient(180deg, #34d399 0%, #10b981 100%); }
+    .btn-green:active { box-shadow: 0 2px 0 #047857; }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+      color: white;
+      box-shadow: 0 5px 0 #0369a1, 0 8px 15px rgba(14, 165, 233, 0.3);
+    }
+    .btn-blue:hover { background: linear-gradient(180deg, #38bdf8 0%, #0ea5e9 100%); }
+    .btn-blue:active { box-shadow: 0 2px 0 #0369a1; }
+
+    .btn-amber {
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #b45309, 0 8px 15px rgba(245, 158, 11, 0.3);
+    }
+    .btn-amber:hover { background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%); }
+    .btn-amber:active { box-shadow: 0 2px 0 #b45309; }
+
+    .btn-icon-sq {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .svg-icon {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    /* SPA Screen Manager */
+    .app-screen {
+      display: none;
+      flex-direction: column;
+      animation: fadeInScreen 0.28s ease-out forwards;
+      flex: 1;
+    }
+
+    .app-screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeInScreen {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       2. HALAMAN BERANDA (HOME)
+       ========================================================= */
+    .home-hero {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .home-title {
+      font-size: clamp(1.4rem, 3.8vw, 2.1rem);
+      font-weight: 900;
+      color: var(--forest-green);
+      line-height: 1.25;
+      letter-spacing: -0.5px;
+    }
+
+    .home-subtitle {
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: var(--deep-blue);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .hero-banner-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 12px 0 20px 0;
+    }
+
+    .hero-svg-frame {
+      width: 100%;
+      max-width: 680px;
+      border-radius: 20px;
+      border: 3px solid #bbf7d0;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 100%);
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.12);
+      padding: 6px;
+    }
+
+    .menu-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .menu-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      border: 3px solid #e2e8f0;
+      box-shadow: 0 6px 0 #cbd5e1, 0 8px 16px rgba(0, 0, 0, 0.04);
+      transition: all 0.14s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--emerald-green);
+      box-shadow: 0 10px 0 #86efac, 0 12px 22px rgba(16, 185, 129, 0.15);
+    }
+
+    .menu-card:active {
+      transform: translateY(2px);
+      box-shadow: 0 3px 0 #cbd5e1;
+    }
+
+    .menu-card-icon-wrap {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 12px;
+    }
+
+    .menu-card-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--slate-dark);
+      margin-bottom: 4px;
+    }
+
+    .menu-card-desc {
+      font-size: 0.85rem;
+      color: var(--slate-muted);
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    /* =========================================================
+       3. HALAMAN MATERI (5 TABS DENGAN ANATOMI SVG LENGKAP)
+       ========================================================= */
+    .module-nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--forest-green);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .materi-tab-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .tab-pill {
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      background: #f1f5f9;
+      color: var(--slate-text);
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-pill.active {
+      background: var(--emerald-green);
+      color: #ffffff;
+      box-shadow: 0 4px 0 var(--forest-green);
+    }
+
+    .materi-body-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 24px;
+      border: 3px solid #e8f5e9;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.04);
+      margin-bottom: 18px;
+    }
+
+    .materi-h3 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--deep-forest);
+      margin-bottom: 12px;
+    }
+
+    .materi-p {
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.7;
+      color: var(--slate-text);
+      margin-bottom: 12px;
+    }
+
+    .diagram-stage-box {
+      text-align: center;
+      margin: 16px 0;
+      background: #f8fafc;
+      border-radius: 18px;
+      padding: 16px;
+      border: 2px solid #e2e8f0;
+    }
+
+    .diagram-3col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .diagram-col-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .diagram-col-card h4 {
+      font-size: 1rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .formula-highlight-bar {
+      background: linear-gradient(135deg, #e0f2fe, #dcfce7);
+      border: 3px solid #86efac;
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      margin: 16px 0;
+    }
+
+    .formula-items-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: clamp(0.92rem, 2.5vw, 1.2rem);
+      font-weight: 900;
+      color: var(--deep-forest);
+    }
+
+    .formula-chip {
+      background: #ffffff;
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 2px solid #a7f3d0;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+    }
+
+    /* =========================================================
+       4. HALAMAN LABORATORIUM SIMULASI INTERAKTIF
+       ========================================================= */
+    .lab-stage-display {
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 65%, #dcfce7 100%);
+      border-radius: 20px;
+      height: 350px;
+      position: relative;
+      overflow: hidden;
+      border: 3px solid #ffffff;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.06), 0 8px 20px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      padding: 4px;
+    }
+
+    /* Sinar Matahari SVG */
+    #sim-sun-rays {
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+    #sim-sun-rays.active {
+      opacity: 1;
+    }
+    .sun-glow-pulse {
+      transform-origin: 65px 65px;
+      animation: sunGlowAnim 2.5s infinite ease-in-out;
+    }
+    @keyframes sunGlowAnim {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    /* Pasokan Air Masuk Pot SVG */
+    #sim-water-group {
+      display: none;
+    }
+    #sim-water-group.active {
+      display: inline;
+    }
+    .water-drop-flow-1 {
+      animation: svgWaterFall 1.1s infinite ease-in;
+    }
+    .water-drop-flow-2 {
+      animation: svgWaterFall 1.1s infinite ease-in 0.35s;
+    }
+    .water-drop-flow-3 {
+      animation: svgWaterFall 1.1s infinite ease-in 0.7s;
+    }
+    @keyframes svgWaterFall {
+      0% { transform: translateY(-30px); opacity: 0; }
+      30% { opacity: 1; }
+      85% { transform: translateY(12px); opacity: 1; }
+      100% { transform: translateY(18px); opacity: 0; }
+    }
+
+    /* Gas CO2 Masuk Daun SVG */
+    #sim-co2-group {
+      display: none;
+    }
+    #sim-co2-group.active {
+      display: inline;
+    }
+    .co2-gas-flow-1 {
+      animation: svgCo2Drift 2.2s infinite linear;
+    }
+    .co2-gas-flow-2 {
+      animation: svgCo2Drift 2.2s infinite linear 0.8s;
+    }
+    @keyframes svgCo2Drift {
+      0% { transform: translate(-35px, 15px) scale(0.7); opacity: 0; }
+      30% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translate(30px, -5px) scale(1.05); opacity: 0; }
+    }
+
+    /* Gas O2 Keluar dari Daun SVG */
+    #sim-o2-group {
+      display: none;
+    }
+    #sim-o2-group.active {
+      display: inline;
+    }
+    .o2-bubble-rise-1 {
+      animation: svgO2BubbleFloat 2.4s infinite ease-out;
+    }
+    .o2-bubble-rise-2 {
+      animation: svgO2BubbleFloat 2.4s infinite ease-out 0.9s;
+    }
+    @keyframes svgO2BubbleFloat {
+      0% { transform: translateY(20px) scale(0.6); opacity: 0; }
+      35% { opacity: 0.95; }
+      80% { opacity: 0.95; }
+      100% { transform: translateY(-70px) scale(1.2); opacity: 0; }
+    }
+
+    /* Buah Glukosa Muncul di Ranting SVG */
+    #sim-fruit-group {
+      display: none;
+    }
+    #sim-fruit-group.active {
+      display: inline;
+      animation: svgFruitSpawn 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes svgFruitSpawn {
+      0% { transform: scale(0); transform-box: fill-box; transform-origin: center; opacity: 0; }
+      100% { transform: scale(1); transform-box: fill-box; transform-origin: center; opacity: 1; }
+    }
+
+    .lab-toggles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .lab-toggle-btn {
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #94a3b8;
+      transition: all 0.15s;
+    }
+
+    .lab-toggle-btn.active {
+      background: var(--mint-bg);
+      border-color: var(--emerald-green);
+      color: var(--forest-green);
+      box-shadow: 0 4px 0 var(--forest-green);
+    }
+
+    .status-check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .lab-toggle-btn.active .status-check-circle {
+      background: var(--emerald-green);
+      border-color: var(--forest-green);
+      color: #ffffff;
+    }
+
+    .lab-success-card {
+      background: #f0fdf4;
+      border: 3px solid #86efac;
+      padding: 18px;
+      border-radius: 18px;
+      text-align: center;
+      display: none;
+    }
+    .lab-success-card.show {
+      display: block;
+      animation: fadeInScreen 0.3s ease;
+    }
+
+    /* =========================================================
+       5. HALAMAN GAME KUIS EVALUASI (15 SOAL LENGKAP)
+       ========================================================= */
+    .quiz-frame-box {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 24px;
+      border: 3px solid #e2e8f0;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .quiz-status-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--slate-text);
+    }
+
+    .quiz-progress-track {
+      background: #e2e8f0;
+      height: 12px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--sky-blue), var(--emerald-green));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-textbox {
+      font-size: clamp(1.05rem, 2.8vw, 1.3rem);
+      font-weight: 800;
+      color: var(--slate-dark);
+      line-height: 1.45;
+      padding: 16px 18px;
+      background: #f8fafc;
+      border-left: 6px solid var(--sky-blue);
+      border-radius: 14px;
+    }
+
+    .options-grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 650px) {
+      .options-grid-2x2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .opt-btn {
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 15px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--slate-text);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 0 #94a3b8;
+      transition: all 0.12s;
+    }
+
+    .opt-btn:hover:not([disabled]) {
+      border-color: var(--sky-blue);
+      background: #f0f9ff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #38bdf8;
+    }
+
+    .opt-btn:active:not([disabled]) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #94a3b8;
+    }
+
+    .opt-label-circle {
+      width: 34px;
+      height: 34px;
+      background: #e2e8f0;
+      color: var(--slate-dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      background: #dcfce7 !important;
+      border-color: #22c55e !important;
+      color: #14532d !important;
+      box-shadow: 0 4px 0 #16a34a !important;
+    }
+    .opt-btn.correct .opt-label-circle {
+      background: #22c55e;
+      color: #ffffff;
+    }
+
+    .opt-btn.wrong {
+      background: #fee2e2 !important;
+      border-color: #ef4444 !important;
+      color: #7f1d1d !important;
+      box-shadow: 0 4px 0 #dc2626 !important;
+    }
+    .opt-btn.wrong .opt-label-circle {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    .explanation-feedback-box {
+      background: #fefce8;
+      border: 2px solid #fef08a;
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: #713f12;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: none;
+    }
+    .explanation-feedback-box.show {
+      display: block;
+      animation: fadeInScreen 0.2s ease;
+    }
+
+    /* =========================================================
+       6. HALAMAN SKOR & HASIL EVALUASI
+       ========================================================= */
+    .result-view-wrap {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 14px;
+    }
+
+    .score-badge-ring {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--emerald-green), var(--forest-green));
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 0 var(--forest-green), 0 15px 30px rgba(16, 185, 129, 0.3);
+      border: 6px solid #ffffff;
+    }
+
+    .score-digits {
+      font-size: 3.4rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .score-subtitle {
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .vector-stars-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .star-svg-item {
+      width: 36px;
+      height: 36px;
+      fill: #e2e8f0;
+    }
+    .star-svg-item.filled {
+      fill: var(--amber-gold);
+    }
+
+    .eval-title {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--deep-blue);
+    }
+
+    .eval-desc {
+      font-size: 1rem;
+      color: var(--slate-text);
+      max-width: 520px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .stats-chip-container {
+      display: flex;
+      gap: 14px;
+      margin: 4px 0;
+    }
+
+    .stat-chip-item {
+      background: #f1f5f9;
+      padding: 8px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      border: 2px solid #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    /* =========================================================
+       7. HALAMAN PETUNJUK PENGGUNAAN
+       ========================================================= */
+    .guide-card-box {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 22px;
+      border: 3px solid #e2e8f0;
+      margin-bottom: 16px;
+    }
+
+    .guide-list {
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .guide-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--slate-text);
+    }
+
+    .guide-num-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--sky-blue);
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    footer {
+      margin-top: auto;
+      padding-top: 18px;
+      text-align: center;
+      color: var(--slate-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Container Aplikasi Utama -->
+  <div id="app-container">
+
+    <!-- Header Bersama -->
+    <header>
+      <div class="brand-group">
+        <div class="brand-icon">
+          <!-- Logo Vektor Daun & Klorofil SVG Murni -->
+          <svg viewBox="0 0 100 100" width="100%" height="100%">
+            <circle cx="50" cy="50" r="46" fill="#10b981" stroke="#047857" stroke-width="4"/>
+            <path d="M50 16 C70 16 84 35 80 62 C75 82 50 85 50 85 C50 85 25 82 20 62 C16 35 30 16 50 16 Z" fill="#ffffff"/>
+            <path d="M50 22 L50 78 M50 38 L68 28 M50 50 L72 44 M50 38 L32 28 M50 50 L28 44" stroke="#047857" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>SD Negeri Rejosari Kota Surakarta</h1>
+          <span class="brand-badge">Media Pembelajaran IPA Kelas V</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <!-- Tombol Audio Mute/Unmute SVG Murni -->
+        <button id="btn-audio-toggle" class="btn btn-amber btn-icon-sq" title="Kontrol Audio (Aktif / Nonaktif)">
+          <svg id="svg-audio-on" class="svg-icon" viewBox="0 0 24 24">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+          </svg>
+          <svg id="svg-audio-off" class="svg-icon" viewBox="0 0 24 24" style="display:none;">
+            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27l4.73 4.73H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+          </svg>
+        </button>
+
+        <!-- Tombol Home SVG Murni -->
+        <button id="btn-home-nav" class="btn btn-blue btn-icon-sq" title="Kembali ke Beranda" style="display:none;">
+          <svg class="svg-icon" viewBox="0 0 24 24">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         1. HALAMAN BERANDA (HOME)
+         ========================================================= -->
+    <main id="screen-home" class="app-screen active">
+      <div class="home-hero">
+        <h2 class="home-title">GAME EDUKASI INTERAKTIF: PROSES FOTOSINTESIS TUMBUHAN HIJAU</h2>
+        <p class="home-subtitle">Media Pembelajaran IPA Konsep Pabrik Makanan Alami Tumbuhan Kelas V SD</p>
+      </div>
+
+      <!-- Banner Visual Utama SVG Murni (Layered Plant Photosynthesis) -->
+      <div class="hero-banner-wrap">
+        <svg class="hero-svg-frame" viewBox="0 0 680 260">
+          <defs>
+            <linearGradient id="skyBgmGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#bae6fd"/>
+              <stop offset="60%" stop-color="#f0fdf4"/>
+              <stop offset="100%" stop-color="#dcfce7"/>
+            </linearGradient>
+            <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <path d="M1 1 L7 4 L1 7 Z" fill="#0284c7" />
+            </marker>
+            <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <path d="M1 1 L7 4 L1 7 Z" fill="#059669" />
+            </marker>
+          </defs>
+
+          <!-- Langit & Tanah -->
+          <rect width="680" height="260" rx="16" fill="url(#skyBgmGrad)"/>
+          <path d="M0 215 Q170 208 340 215 T680 215 L680 260 L0 260 Z" fill="#854d0e"/>
+          <path d="M0 208 Q170 200 340 208 T680 208 L680 218 L0 218 Z" fill="#16a34a"/>
+
+          <!-- Sinar Matahari Vektor -->
+          <g transform="translate(70, 50)">
+            <circle cx="0" cy="0" r="28" fill="#f59e0b" stroke="#d97706" stroke-width="3"/>
+            <g stroke="#f59e0b" stroke-width="3" stroke-linecap="round">
+              <line x1="0" y1="-38" x2="0" y2="-32"/>
+              <line x1="0" y1="32" x2="0" y2="38"/>
+              <line x1="-38" y1="0" x2="-32" y2="0"/>
+              <line x1="32" y1="0" x2="38" y2="0"/>
+              <line x1="-26" y1="-26" x2="-21" y2="-21"/>
+              <line x1="21" y1="21" x2="26" y2="26"/>
+              <line x1="-26" y1="26" x2="-21" y2="21"/>
+              <line x1="21" y1="-21" x2="26" y2="-26"/>
+            </g>
+          </g>
+          <path d="M95 70 L280 115" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6,4"/>
+          <text x="175" y="82" font-size="12" font-weight="800" fill="#b45309">Energi Cahaya</text>
+
+          <!-- Karbon Dioksida CO2 Masuk -->
+          <g transform="translate(140, 130)">
+            <rect x="0" y="0" width="76" height="26" rx="13" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+            <text x="38" y="17" font-size="11" font-weight="900" fill="#0369a1" text-anchor="middle">Gas CO₂</text>
+            <path d="M78 13 L130 13" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrowHead)"/>
+          </g>
+
+          <!-- Tanaman Lengkap -->
+          <g transform="translate(340, 208)">
+            <!-- Akar dalam tanah -->
+            <path d="M0 0 Q-25 18 -35 34 M0 0 Q25 18 35 34 M0 0 Q-5 22 -5 38 M0 0 Q10 22 15 38" stroke="#fef08a" stroke-width="3.5" fill="none"/>
+            <text x="60" y="32" font-size="11" font-weight="800" fill="#fef08a">Air (H₂O) Tanah</text>
+
+            <!-- Batang & Daun Utama -->
+            <path d="M0 0 Q0 -60 0 -115" stroke="#15803d" stroke-width="9" stroke-linecap="round"/>
+            <!-- Daun Kiri Bawah -->
+            <path d="M0 -45 Q-65 -70 -75 -40 Q-35 -30 0 -45 Z" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/>
+            <!-- Daun Kanan Bawah -->
+            <path d="M0 -70 Q65 -95 75 -65 Q35 -50 0 -70 Z" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/>
+            <!-- Daun Pucuk Atas -->
+            <path d="M0 -115 Q-25 -145 0 -155 Q25 -145 0 -115 Z" fill="#4ade80" stroke="#14532d" stroke-width="2.5"/>
+          </g>
+
+          <!-- Oksigen O2 Keluar -->
+          <g transform="translate(470, 95)">
+            <path d="M-40 25 L0 15" stroke="#059669" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+            <rect x="0" y="0" width="76" height="26" rx="13" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+            <text x="38" y="17" font-size="11" font-weight="900" fill="#047857" text-anchor="middle">Gas O₂</text>
+          </g>
+
+          <!-- Glukosa Makanan -->
+          <g transform="translate(520, 145)">
+            <circle cx="16" cy="16" r="16" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/>
+            <text x="16" y="20" font-size="10" font-weight="900" fill="#854d0e" text-anchor="middle">Gula</text>
+            <text x="16" y="44" font-size="11" font-weight="800" fill="#713f12" text-anchor="middle">Glukosa</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 4 Tombol Menu Utama -->
+      <div class="menu-grid-4">
+        <!-- 1. Mulai Materi Interaktif -->
+        <div class="menu-card" onclick="goToScreen('screen-materi')">
+          <div class="menu-card-icon-wrap">
+            <svg viewBox="0 0 80 80" width="100%" height="100%">
+              <circle cx="40" cy="40" r="36" fill="#ecfdf5"/>
+              <path d="M18 24 C18 24 28 20 40 24 C52 20 62 24 62 24 L62 58 C62 58 52 54 40 58 C28 54 18 58 18 58 Z" fill="#ffffff" stroke="#10b981" stroke-width="3.5"/>
+              <line x1="40" y1="24" x2="40" y2="58" stroke="#10b981" stroke-width="3.5"/>
+            </svg>
+          </div>
+          <h3 class="menu-card-title">Materi Interaktif</h3>
+          <p class="menu-card-desc">Pelajari 5 bab fotosintesis lengkap dengan diagram stomata, kloroplas, dan reaksi kimia.</p>
+        </div>
+
+        <!-- 2. Laboratorium Simulasi -->
+        <div class="menu-card" onclick="goToScreen('screen-lab')">
+          <div class="menu-card-icon-wrap">
+            <svg viewBox="0 0 80 80" width="100%" height="100%">
+              <circle cx="40" cy="40" r="36" fill="#f0f9ff"/>
+              <path d="M32 20 L48 20 M36 20 L36 36 L20 60 C18 64 22 68 28 68 L52 68 C58 68 62 64 60 60 L44 36 L44 20" fill="none" stroke="#0ea5e9" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M25 56 L55 56 L50 64 L30 64 Z" fill="#10b981"/>
+            </svg>
+          </div>
+          <h3 class="menu-card-title">Lab Simulasi</h3>
+          <p class="menu-card-desc">Simulasi interaktif memasok cahaya, air, dan CO₂ pada tanaman di laboratorium mini.</p>
+        </div>
+
+        <!-- 3. Game Kuis Tantangan -->
+        <div class="menu-card" onclick="startQuizSession()">
+          <div class="menu-card-icon-wrap">
+            <svg viewBox="0 0 80 80" width="100%" height="100%">
+              <circle cx="40" cy="40" r="36" fill="#fefce8"/>
+              <rect x="22" y="16" width="36" height="48" rx="6" fill="#ffffff" stroke="#f59e0b" stroke-width="3.5"/>
+              <polygon points="40,24 43,31 50,32 45,37 46,44 40,40 34,44 35,37 30,32 37,31" fill="#f59e0b"/>
+              <line x1="28" y1="52" x2="52" y2="52" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="menu-card-title">Kuis Tantangan</h3>
+          <p class="menu-card-desc">Uji pemahaman dengan 15 butir soal evaluasi IPA kelas V berstandar skripsi.</p>
+        </div>
+
+        <!-- 4. Petunjuk Penggunaan -->
+        <div class="menu-card" onclick="goToScreen('screen-guide')">
+          <div class="menu-card-icon-wrap">
+            <svg viewBox="0 0 80 80" width="100%" height="100%">
+              <circle cx="40" cy="40" r="36" fill="#f1f5f9"/>
+              <circle cx="40" cy="40" r="26" fill="#0369a1" stroke="#0284c7" stroke-width="3"/>
+              <circle cx="40" cy="30" r="4" fill="#ffffff"/>
+              <rect x="37" y="38" width="6" height="18" rx="3" fill="#ffffff"/>
+            </svg>
+          </div>
+          <h3 class="menu-card-title">Petunjuk Media</h3>
+          <p class="menu-card-desc">Panduan operasional penggunaan menu belajar, simulasi, dan aturan pengerjaan kuis.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- =========================================================
+         2. HALAMAN MATERI (5 TAB LENGKAP DENGAN VEKTOR SVG)
+         ========================================================= -->
+    <section id="screen-materi" class="app-screen">
+      <div class="module-nav-bar">
+        <h2 class="section-title">Materi Fotosintesis IPA Kelas V</h2>
+        <button class="btn btn-amber" onclick="goToScreen('screen-home')">Menu Beranda</button>
+      </div>
+
+      <!-- Tab Strip Navigasi 5 Topik -->
+      <div class="materi-tab-strip">
+        <button class="tab-pill active" onclick="switchMateriTab(0)">1. Pengertian</button>
+        <button class="tab-pill" onclick="switchMateriTab(1)">2. Bahan yang Diperlukan</button>
+        <button class="tab-pill" onclick="switchMateriTab(2)">3. Proses &amp; Reaksi</button>
+        <button class="tab-pill" onclick="switchMateriTab(3)">4. Hasil Fotosintesis</button>
+        <button class="tab-pill" onclick="switchMateriTab(4)">5. Manfaat Bagi Bumi</button>
+      </div>
+
+      <!-- Tab 1: Pengertian Fotosintesis -->
+      <div id="materi-pane-0" class="materi-body-card">
+        <h3 class="materi-h3">1. Pengertian dan Konsep Dapur Tumbuhan</h3>
+        <p class="materi-p">
+          <strong>Fotosintesis</strong> adalah proses biokimia pembentukan zat makanan (glukosa) yang dilakukan oleh tumbuhan berklorofil dengan memanfaatkan energi cahaya matahari. Daun berfungsi layaknya "dapur" tempat memasak makanan bagi tumbuhan.
+        </p>
+        <p class="materi-p">
+          Tumbuhan digolongkan sebagai makhluk hidup <em>Autotrof</em> atau produsen utama bumi karena dapat membuat makanannya sendiri tanpa harus memangsa makhluk lain.
+        </p>
+        <div class="diagram-stage-box">
+          <svg viewBox="0 0 500 130" width="100%" max-width="500px">
+            <rect width="500" height="130" rx="14" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="2"/>
+            <!-- Daun Utama -->
+            <path d="M120 65 C120 20 220 20 300 65 C220 110 120 110 120 65 Z" fill="#10b981" stroke="#047857" stroke-width="3"/>
+            <path d="M120 65 L300 65 M170 65 L200 45 M220 65 L250 48 M170 65 L200 85 M220 65 L250 82" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Foton Sinar Matahari Masuk -->
+            <path d="M60 20 L150 45" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4"/>
+            <circle cx="60" cy="20" r="10" fill="#f59e0b"/>
+            <text x="60" y="44" font-size="11" font-weight="900" fill="#b45309" text-anchor="middle">Foton Cahaya</text>
+            <!-- Hasil -->
+            <rect x="340" y="35" width="130" height="60" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+            <text x="405" y="58" font-size="12" font-weight="900" fill="#047857" text-anchor="middle">Dapur Kloroplas</text>
+            <text x="405" y="78" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">Memasak Makanan</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Tab 2: Bahan yang Diperlukan (3 Diagram Vektor) -->
+      <div id="materi-pane-1" class="materi-body-card" style="display:none;">
+        <h3 class="materi-h3">2. Tiga Bahan Utama &amp; Anatomi Penyerapan</h3>
+        <p class="materi-p">
+          Proses fotosintesis memerlukan tiga komponen utama dari alam sekitar:
+        </p>
+
+        <div class="diagram-3col">
+          <!-- 1. Air & Xilem -->
+          <div class="diagram-col-card">
+            <svg viewBox="0 0 100 80" width="100%" height="80">
+              <rect width="100" height="80" rx="10" fill="#f0f9ff"/>
+              <path d="M50 70 L50 20 M35 70 Q45 50 50 40 M65 70 Q55 50 50 40" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="50" cy="18" r="6" fill="#38bdf8"/>
+            </svg>
+            <h4 style="color:#0284c7;">1. Air (H₂O)</h4>
+            <p style="font-size:0.86rem; color:#334155;">Diserap oleh <strong>akar</strong> dari tanah, lalu dialirkan ke daun melalui saluran <strong>pembuluh xilem</strong>.</p>
+          </div>
+
+          <!-- 2. CO2 & Stomata -->
+          <div class="diagram-col-card">
+            <svg viewBox="0 0 100 80" width="100%" height="80">
+              <rect width="100" height="80" rx="10" fill="#f8fafc"/>
+              <!-- Mulut Stomata Vektor -->
+              <ellipse cx="40" cy="40" rx="12" ry="24" fill="#86efac" stroke="#15803d" stroke-width="2"/>
+              <ellipse cx="60" cy="40" rx="12" ry="24" fill="#86efac" stroke="#15803d" stroke-width="2"/>
+              <ellipse cx="50" cy="40" rx="5" ry="16" fill="#1e293b"/>
+            </svg>
+            <h4 style="color:#334155;">2. Karbon Dioksida (CO₂)</h4>
+            <p style="font-size:0.86rem; color:#334155;">Gas dari udara bebas yang masuk ke dalam daun melalui celah mulut daun (<strong>stomata</strong>).</p>
+          </div>
+
+          <!-- 3. Klorofil & Cahaya -->
+          <div class="diagram-col-card">
+            <svg viewBox="0 0 100 80" width="100%" height="80">
+              <rect width="100" height="80" rx="10" fill="#ecfdf5"/>
+              <circle cx="50" cy="40" r="24" fill="#10b981" stroke="#047857" stroke-width="3"/>
+              <!-- Butiran Klorofil -->
+              <circle cx="42" cy="35" r="5" fill="#a7f3d0"/>
+              <circle cx="58" cy="35" r="5" fill="#a7f3d0"/>
+              <circle cx="50" cy="48" r="6" fill="#a7f3d0"/>
+            </svg>
+            <h4 style="color:#047857;">3. Klorofil &amp; Cahaya</h4>
+            <p style="font-size:0.86rem; color:#334155;"><strong>Klorofil</strong> (zat hijau daun di kloroplas) menangkap energi dari pancaran <strong>sinar matahari</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Proses & Reaksi Kimia -->
+      <div id="materi-pane-2" class="materi-body-card" style="display:none;">
+        <h3 class="materi-h3">3. Proses Terjadinya &amp; Persamaan Reaksi Kimia</h3>
+        <p class="materi-p">
+          Air (H₂O) dan gas Karbon Dioksida (CO₂) bereaksi di dalam kloroplas dengan dorongan energi foton cahaya matahari yang diserap klorofil, menghasilkan Glukosa dan Oksigen.
+        </p>
+
+        <div class="formula-highlight-bar">
+          <div class="formula-items-wrap">
+            <span class="formula-chip" style="color:#0284c7;">Air (H₂O)</span>
+            <span>+</span>
+            <span class="formula-chip" style="color:#334155;">Karbon Dioksida (CO₂)</span>
+            <span>+</span>
+            <span class="formula-chip" style="color:#b45309;">Cahaya Matahari</span>
+            <span>➔</span>
+            <span class="formula-chip" style="color:#d97706;">Glukosa (Energi)</span>
+            <span>+</span>
+            <span class="formula-chip" style="color:#059669;">Oksigen (O₂)</span>
+          </div>
+        </div>
+
+        <p class="materi-p" style="font-size:0.92rem; color:#475569; text-align:center;">
+          Klorofil berperan sebagai katalisator alami penangkap energi radiasi matahari.
+        </p>
+      </div>
+
+      <!-- Tab 4: Hasil Fotosintesis -->
+      <div id="materi-pane-3" class="materi-body-card" style="display:none;">
+        <h3 class="materi-h3">4. Hasil Fotosintesis: Glukosa &amp; Oksigen</h3>
+        <p class="materi-p">
+          Fotosintesis menghasilkan dua produk utama yang memiliki peran vital bagi kehidupan:
+        </p>
+
+        <div class="diagram-3col">
+          <div class="diagram-col-card" style="background:#fffbeb; border-color:#fde68a;">
+            <h4 style="color:#b45309;">1. Glukosa (Gula / Amilum)</h4>
+            <p style="font-size:0.9rem; color:#78350f; line-height:1.5;">
+              Sebagai sumber energi pertumbuhan tanaman. Kelebihan glukosa disimpan sebagai <strong>cadangan makanan</strong> dalam bentuk amilum pada:
+              <br>• <strong>Buah:</strong> Mangga, Pisang, Apel.
+              <br>• <strong>Umbi Akar:</strong> Singkong, Wortel, Kentang.
+              <br>• <strong>Biji:</strong> Padi, Jagung, Gandum.
+            </p>
+          </div>
+
+          <div class="diagram-col-card" style="background:#ecfdf5; border-color:#a7f3d0;">
+            <h4 style="color:#047857;">2. Oksigen (Gas O₂)</h4>
+            <p style="font-size:0.9rem; color:#065f46; line-height:1.5;">
+              Gas Oksigen dilepaskan ke udara bebas melalui celah stomata. Oksigen ini sangat mutlak dibutuhkan oleh seluruh manusia dan hewan untuk melangsungkan sistem pernapasan (respirasi) setiap saat.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 5: Manfaat Bagi Bumi -->
+      <div id="materi-pane-4" class="materi-body-card" style="display:none;">
+        <h3 class="materi-h3">5. Manfaat Fotosintesis Bagi Kelestarian Bumi</h3>
+        <p class="materi-p">
+          Hutan dan tumbuhan hijau adalah "Paru-Paru Dunia" yang menjaga keseimbangan alam semesta:
+        </p>
+        <ul style="margin: 10px 0 10px 24px; line-height: 1.8; font-weight:600; color:var(--slate-text);">
+          <li><strong>Penyaring Udara Alami:</strong> Menyerap gas karbon dioksida buangan napas dan asap polusi kendaraan/pabrik.</li>
+          <li><strong>Penyedia Oksigen Bersih:</strong> Menghasilkan pasokan gas oksigen segar bagi manusia dan hewan.</li>
+          <li><strong>Pencegah Pemanasan Global:</strong> Mengurangi efek gas rumah kaca sehingga suhu bumi tetap sejuk.</li>
+          <li><strong>Pondasi Rantai Makanan:</strong> Menghasilkan buah, biji, dan dedaunan yang menjadi makanan konsumen primer.</li>
+        </ul>
+      </div>
+
+      <!-- Tombol Navigasi Bawah Materi -->
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <button id="btn-prev-tab" class="btn btn-blue" onclick="navigateMateri(-1)">Topik Sebelumnya</button>
+        <button id="btn-next-tab" class="btn btn-green" onclick="navigateMateri(1)">Topik Berikutnya</button>
+        <button class="btn btn-amber" onclick="goToScreen('screen-lab')">Lanjut ke Lab Simulasi</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. HALAMAN LABORATORIUM SIMULASI INTERAKTIF
+         ========================================================= -->
+    <section id="screen-lab" class="app-screen">
+      <div class="module-nav-bar">
+        <div>
+          <h2 class="section-title">Laboratorium Simulasi Fotosintesis</h2>
+          <p style="color:var(--slate-muted); font-size:0.92rem; font-weight:700;">
+            Aktifkan 3 elemen penting di bawah ini agar tanaman di dalam pot dapat memasak makanannya!
+          </p>
+        </div>
+        <button class="btn btn-amber" onclick="goToScreen('screen-home')">Menu Beranda</button>
+      </div>
+
+      <!-- Stage Panggung Interaktif Lab SVG Vektor Presisi Tinggi -->
+      <div class="lab-stage-display">
+        <svg id="sim-main-stage" viewBox="0 0 520 320" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="max-height: 340px;">
+          <defs>
+            <linearGradient id="simSkyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#bae6fd"/>
+              <stop offset="100%" stop-color="#f0fdf4"/>
+            </linearGradient>
+            <linearGradient id="simSoilGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#b45309"/>
+              <stop offset="100%" stop-color="#78350f"/>
+            </linearGradient>
+            <radialGradient id="simSunRaysGrad" cx="15%" cy="15%" r="75%">
+              <stop offset="0%" stop-color="#fef08a" stop-opacity="0.85"/>
+              <stop offset="50%" stop-color="#fde047" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Lantai / Meja Laboratorium -->
+          <rect x="0" y="240" width="520" height="80" fill="#dcfce7"/>
+          <line x1="0" y1="240" x2="520" y2="240" stroke="#86efac" stroke-width="4"/>
+
+          <!-- 1. SINAR MATAHARI (Kiri Atas) -->
+          <!-- Berkas Sinar yang Mengarah Tepat ke Daun -->
+          <g id="sim-sun-rays">
+            <polygon points="70,65 240,70 290,170 180,210" fill="url(#simSunRaysGrad)"/>
+            <line x1="70" y1="65" x2="220" y2="130" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6,4" opacity="0.7"/>
+            <line x1="70" y1="65" x2="240" y2="90" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6,4" opacity="0.7"/>
+            <line x1="70" y1="65" x2="190" y2="175" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6,4" opacity="0.7"/>
+          </g>
+
+          <!-- Matahari Kartun Berseri -->
+          <g class="sun-glow-pulse" transform="translate(0, 0)">
+            <!-- Sinar pancar melingkar -->
+            <g stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round">
+              <line x1="65" y1="22" x2="65" y2="12"/>
+              <line x1="65" y1="108" x2="65" y2="118"/>
+              <line x1="22" y1="65" x2="12" y2="65"/>
+              <line x1="108" y1="65" x2="118" y2="65"/>
+              <line x1="34" y1="34" x2="26" y2="26"/>
+              <line x1="96" y1="96" x2="104" y2="104"/>
+              <line x1="34" y1="96" x2="26" y2="104"/>
+              <line x1="96" y1="34" x2="104" y2="26"/>
+            </g>
+            <!-- Badan Matahari -->
+            <circle id="sim-sun-face" cx="65" cy="65" r="32" fill="#cbd5e1" stroke="#94a3b8" stroke-width="3.5"/>
+            <!-- Wajah Senyum Matahari -->
+            <circle cx="55" cy="58" r="3.5" fill="#475569"/>
+            <circle cx="75" cy="58" r="3.5" fill="#475569"/>
+            <path d="M56 72 Q65 80 74 72" stroke="#475569" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <text x="65" y="112" font-size="11" font-weight="900" fill="#b45309" text-anchor="middle">1. Sinar Cahaya</text>
+          </g>
+
+          <!-- 2. AIR (H2O) - MENYIRAM TEPAT KE DALAM POT DI BAWAH POHON -->
+          <g id="sim-water-group">
+            <!-- Corong / Wadah Air di sebelah kanan atas pot -->
+            <g transform="translate(325, 155)">
+              <path d="M0 25 L45 10 L50 40 L5 50 Z" fill="#0284c7" stroke="#0369a1" stroke-width="2.5"/>
+              <path d="M5 45 L-20 60 L-25 50 L-5 38 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+              <circle cx="28" cy="28" r="8" fill="#ffffff" opacity="0.6"/>
+              <!-- Teks H2O -->
+              <text x="25" y="32" font-size="10" font-weight="900" fill="#0369a1" text-anchor="middle">H₂O</text>
+            </g>
+
+            <!-- Tetesan Air Yang Jatuh LURUS TEPAT KE DALAM TANAH POT -->
+            <!-- Tetesan 1 -->
+            <g class="water-drop-flow-1">
+              <path d="M290 195 C290 190 286 182 286 182 C286 182 282 190 282 195 C282 198 284 200 286 200 C288 200 290 198 290 195 Z" fill="#0284c7"/>
+            </g>
+            <!-- Tetesan 2 (Tengah) -->
+            <g class="water-drop-flow-2">
+              <path d="M272 198 C272 193 268 185 268 185 C268 185 264 193 264 198 C264 201 266 203 268 203 C270 203 272 201 272 198 Z" fill="#38bdf8"/>
+            </g>
+            <!-- Tetesan 3 -->
+            <g class="water-drop-flow-3">
+              <path d="M255 195 C255 190 251 182 251 182 C251 182 247 190 247 195 C247 198 249 200 251 200 C253 200 255 198 255 195 Z" fill="#0284c7"/>
+            </g>
+
+            <!-- Riak Air & Penyerapan Lembap di Permukaan Tanah -->
+            <ellipse cx="260" cy="225" rx="35" ry="4" fill="#60a5fa" opacity="0.7"/>
+            <ellipse cx="270" cy="225" rx="20" ry="2.5" fill="#93c5fd" opacity="0.9"/>
+            
+            <!-- Label Masuk Akar -->
+            <rect x="290" y="275" width="115" height="22" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="347" y="290" font-size="10" font-weight="900" fill="#0369a1" text-anchor="middle">Air Diserap Akar</text>
+          </g>
+
+          <!-- 3. GAS KARBON DIOKSIDA (CO2) - MASUK DARI UDARA KE PORI-PORI DAUN -->
+          <g id="sim-co2-group">
+            <g class="co2-gas-flow-1">
+              <rect x="95" y="160" width="48" height="22" rx="11" fill="#334155" stroke="#1e293b" stroke-width="2"/>
+              <text x="119" y="175" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">CO₂</text>
+              <path d="M145 171 L175 178" stroke="#475569" stroke-width="2.5" stroke-dasharray="3,3"/>
+            </g>
+            <g class="co2-gas-flow-2">
+              <rect x="120" y="125" width="48" height="22" rx="11" fill="#475569" stroke="#334155" stroke-width="2"/>
+              <text x="144" y="140" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">CO₂</text>
+              <path d="M170 136 L210 145" stroke="#64748b" stroke-width="2.5" stroke-dasharray="3,3"/>
+            </g>
+            <rect x="80" y="200" width="105" height="20" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+            <text x="132" y="214" font-size="10" font-weight="900" fill="#334155" text-anchor="middle">CO₂ Masuk Stomata</text>
+          </g>
+
+          <!-- 4. TANAMAN & POT POHON UTAMA (TERPUSAT) -->
+          <!-- Akar Pohon di dalam Pot (Tembus Pandang Konseptual) -->
+          <g stroke="#92400e" stroke-width="3" stroke-linecap="round" fill="none">
+            <path d="M260 225 Q245 250 235 275"/>
+            <path d="M260 225 Q260 255 260 280"/>
+            <path d="M260 225 Q275 250 285 275"/>
+          </g>
+
+          <!-- Pot Tanaman -->
+          <polygon points="215,228 305,228 292,295 228,295" fill="url(#simSoilGrad)" stroke="#78350f" stroke-width="3.5"/>
+          <rect x="205" y="217" width="110" height="15" rx="5" fill="#d97706" stroke="#78350f" stroke-width="3"/>
+          <ellipse id="sim-soil-wet" cx="260" cy="224" rx="48" ry="6" fill="#451a03"/>
+
+          <!-- Batang Pohon -->
+          <path id="sim-stem" d="M260 222 Q260 155 260 90" stroke="#15803d" stroke-width="8" stroke-linecap="round"/>
+
+          <!-- Daun Kiri (Menyerap CO2 & Sinar) -->
+          <g>
+            <path id="sim-leaf-1" d="M260 175 Q180 145 170 180 Q215 205 260 175 Z" fill="#a7f3d0" stroke="#047857" stroke-width="3"/>
+            <path d="M260 175 Q215 175 175 180" stroke="#047857" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </g>
+
+          <!-- Daun Kanan (Menghasilkan Glukosa & O2) -->
+          <g>
+            <path id="sim-leaf-2" d="M260 145 Q340 115 350 150 Q305 175 260 145 Z" fill="#a7f3d0" stroke="#047857" stroke-width="3"/>
+            <path d="M260 145 Q305 145 345 150" stroke="#047857" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </g>
+
+          <!-- Daun Pucuk Atas -->
+          <g>
+            <path id="sim-leaf-3" d="M260 90 Q235 45 260 25 Q285 45 260 90 Z" fill="#bbf7d0" stroke="#047857" stroke-width="3"/>
+            <path d="M260 90 L260 30" stroke="#047857" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </g>
+
+          <!-- 5. OKSIGEN (O2) - MENGAPUNG KE ATAS DARI DAUN SETELAH REAKSI -->
+          <g id="sim-o2-group">
+            <g class="o2-bubble-rise-1">
+              <circle cx="350" cy="115" r="18" fill="rgba(56, 189, 248, 0.45)" stroke="#0284c7" stroke-width="2.5"/>
+              <text x="350" y="120" font-size="12" font-weight="900" fill="#0369a1" text-anchor="middle">O₂</text>
+            </g>
+            <g class="o2-bubble-rise-2">
+              <circle cx="380" cy="85" r="14" fill="rgba(16, 185, 129, 0.45)" stroke="#10b981" stroke-width="2.5"/>
+              <text x="380" y="90" font-size="10" font-weight="900" fill="#047857" text-anchor="middle">O₂</text>
+            </g>
+            <!-- Badge Oksigen Udara Segar -->
+            <rect x="360" y="30" width="130" height="24" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+            <text x="425" y="46" font-size="11" font-weight="900" fill="#047857" text-anchor="middle">Oksigen (O₂) Bersih</text>
+          </g>
+
+          <!-- 6. BUAH GLUKOSA / MAKANAN - TUMBUH DI RANTING POHON -->
+          <g id="sim-fruit-group">
+            <!-- Tangkai Buah -->
+            <path d="M260 145 Q280 155 292 165" stroke="#15803d" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <!-- Buah Apel Merah Glukosa -->
+            <g transform="translate(292, 165)">
+              <circle cx="16" cy="18" r="16" fill="#ef4444" stroke="#b91c1c" stroke-width="3"/>
+              <path d="M16 2 Q20 -6 26 -8" stroke="#78350f" stroke-width="2.5" fill="none"/>
+              <ellipse cx="23" cy="-4" rx="5" ry="3" fill="#22c55e"/>
+              <!-- Kilau Cahaya Buah -->
+              <ellipse cx="11" cy="12" rx="4" ry="7" fill="#fca5a5" transform="rotate(-30 11 12)"/>
+              <!-- Bintang Kilau -->
+              <polygon points="34,6 36,12 42,14 36,16 34,22 32,16 26,14 32,12" fill="#facc15"/>
+              <!-- Label Glukosa Makanan -->
+              <rect x="-10" y="38" width="56" height="18" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+              <text x="18" y="51" font-size="9.5" font-weight="900" fill="#854d0e" text-anchor="middle">Glukosa</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 3 Tombol Pengaktif Elemen Lab -->
+      <div class="lab-toggles-grid">
+        <button id="btn-elem-sun" class="lab-toggle-btn" onclick="toggleSimElement('sun')">
+          <span class="status-check-circle">✓</span>
+          <span>1. Nyalakan Sinar Matahari</span>
+        </button>
+
+        <button id="btn-elem-water" class="lab-toggle-btn" onclick="toggleSimElement('water')">
+          <span class="status-check-circle">✓</span>
+          <span>2. Beri Pasokan Air (H₂O)</span>
+        </button>
+
+        <button id="btn-elem-co2" class="lab-toggle-btn" onclick="toggleSimElement('co2')">
+          <span class="status-check-circle">✓</span>
+          <span>3. Beri Pasokan Gas CO₂</span>
+        </button>
+      </div>
+
+      <!-- Banner Sukses Simulasi -->
+      <div id="lab-success-card" class="lab-success-card">
+        <h3 style="color:#065f46; font-size:1.3rem; margin-bottom:6px;">Fotosintesis Berhasil Terjadi!</h3>
+        <p style="color:#047857; font-size:0.98rem; font-weight:700;">
+          Ketiga bahan utama telah diterima oleh klorofil! Daun berubah menjadi hijau segar, gas Oksigen (O₂) dilepaskan ke udara, dan buah Glukosa manis terbentuk.
+        </p>
+        <div style="margin-top:14px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-amber" onclick="resetSimElements()">Ulangi Percobaan</button>
+          <button class="btn btn-green" onclick="startQuizSession()">Uji di Kuis Evaluasi</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. HALAMAN GAME KUIS EVALUASI (15 SOAL LENGKAP)
+         ========================================================= -->
+    <section id="screen-quiz" class="app-screen">
+      <div class="quiz-frame-box">
+        <div class="quiz-status-header">
+          <span id="quiz-step-indicator">Soal 1 dari 15</span>
+          <span id="quiz-score-badge" style="color:var(--forest-green);">Nilai: 0</span>
+        </div>
+
+        <div class="quiz-progress-track">
+          <div id="quiz-progress-fill" class="quiz-progress-fill"></div>
+        </div>
+
+        <!-- Teks Soal Aktif -->
+        <div id="quiz-question-title" class="question-textbox">
+          Memuat pertanyaan...
+        </div>
+
+        <!-- 4 Opsi Pilihan A, B, C, D -->
+        <div id="quiz-options-container" class="options-grid-2x2">
+          <!-- Digenerate oleh JavaScript -->
+        </div>
+
+        <!-- Kotak Penjelasan Feedback Edukatif -->
+        <div id="quiz-feedback-banner" class="explanation-feedback-box">
+          <strong id="quiz-feedback-heading">Jawaban Benar</strong>
+          <p id="quiz-feedback-detail" style="margin-top:4px;"></p>
+        </div>
+
+        <!-- Tombol Lanjut Soal -->
+        <div style="display:flex; justify-content:flex-end; margin-top:4px;">
+          <button id="btn-next-quiz-item" class="btn btn-blue" onclick="handleNextQuestion()" style="display:none;">
+            Soal Berikutnya
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. HALAMAN SKOR & EVALUASI AKHIR
+         ========================================================= -->
+    <section id="screen-result" class="app-screen">
+      <div class="module-nav-bar">
+        <h2 class="section-title">Hasil Evaluasi Belajar Siswa</h2>
+        <button class="btn btn-amber" onclick="goToScreen('screen-home')">Menu Beranda</button>
+      </div>
+
+      <div class="result-view-wrap">
+        <div class="score-badge-ring">
+          <div id="final-score-text" class="score-digits">100</div>
+          <div class="score-subtitle">NILAI AKHIR</div>
+        </div>
+
+        <!-- 3 Bintang Vektor SVG Murni -->
+        <div id="final-stars-row" class="vector-stars-row">
+          <svg class="star-svg-item filled" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg class="star-svg-item filled" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg class="star-svg-item filled" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+
+        <h3 id="eval-title-text" class="eval-title">Luar Biasa! Pemahaman Sangat Baik</h3>
+        <p id="eval-desc-text" class="eval-desc">
+          Kamu telah menguasai konsep materi fotosintesis kelas V SD dengan sangat sempurna!
+        </p>
+
+        <div class="stats-chip-container">
+          <div class="stat-chip-item" style="color:#059669;">
+            Benar: <span id="stat-correct-val">15</span>
+          </div>
+          <div class="stat-chip-item" style="color:#dc2626;">
+            Salah: <span id="stat-wrong-val">0</span>
+          </div>
+          <div class="stat-chip-item" style="color:#0284c7;">
+            Persentase: <span id="stat-percent-val">100%</span>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:10px;">
+          <button class="btn btn-green" onclick="startQuizSession()">Ulangi Kuis</button>
+          <button class="btn btn-blue" onclick="goToScreen('screen-materi')">Baca Kembali Materi</button>
+          <button class="btn btn-amber" onclick="goToScreen('screen-home')">Kembali ke Beranda</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. HALAMAN PETUNJUK PENGGUNAAN MEDIA
+         ========================================================= -->
+    <section id="screen-guide" class="app-screen">
+      <div class="module-nav-bar">
+        <h2 class="section-title">Petunjuk Penggunaan Media</h2>
+        <button class="btn btn-amber" onclick="goToScreen('screen-home')">Menu Beranda</button>
+      </div>
+
+      <div class="guide-card-box">
+        <ul class="guide-list">
+          <li class="guide-item">
+            <span class="guide-num-badge">1</span>
+            <div>
+              <strong>Mempelajari Materi:</strong> Buka menu <em>Materi Interaktif</em> untuk membaca 5 topik pembelajaran yang disertai diagram anatomi tanaman, stomata, dan rumus fotosintesis.
+            </div>
+          </li>
+          <li class="guide-item">
+            <span class="guide-num-badge">2</span>
+            <div>
+              <strong>Mencoba Simulasi:</strong> Buka menu <em>Lab Simulasi</em> dan aktifkan ketiga tombol bahan (Sinar Matahari, Air H₂O, Gas CO₂) untuk melihat reaksi fotosintesis pada pot tanaman.
+            </div>
+          </li>
+          <li class="guide-item">
+            <span class="guide-num-badge">3</span>
+            <div>
+              <strong>Mengerjakan Kuis Evaluasi:</strong> Jawab 15 soal pilihan ganda satu per satu. Sistem akan langsung memberikan umpan balik jawaban benar/salah dan pembahasan edukatif.
+            </div>
+          </li>
+          <li class="guide-item">
+            <span class="guide-num-badge">4</span>
+            <div>
+              <strong>Pengaturan Suara:</strong> Gunakan tombol speaker di pojok kanan atas untuk mengaktifkan atau membisukan audio sistem.
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div style="text-align:center;">
+        <button class="btn btn-green" onclick="goToScreen('screen-materi')">Mulai Belajar Sekarang</button>
+      </div>
+    </section>
+
+    <!-- Footer Media Pembelajaran -->
+    <footer>
+      Media Pembelajaran Game Edukasi Fotosintesis Kelas V SD Negeri Rejosari Surakarta • Destrawan Pramana Dewa
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       LOGIKA JAVASCRIPT: SYNTHETIC AUDIO & SPA CONTROLLER
+       ========================================================= -->
+  <script>
+    /* =========================================================
+       1. WEB AUDIO API SYNTHESIZER (ZERO EXTERNAL MP3)
+       ========================================================= */
+    let audioCtx = null;
+    let isAudioActive = true;
+    let bgmIntervalTimer = null;
+    let bgmStep = 0;
+
+    function initAudioEngine() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    const btnAudioToggle = document.getElementById('btn-audio-toggle');
+    const svgAudioOn = document.getElementById('svg-audio-on');
+    const svgAudioOff = document.getElementById('svg-audio-off');
+
+    btnAudioToggle.addEventListener('click', () => {
+      initAudioEngine();
+      isAudioActive = !isAudioActive;
+      svgAudioOn.style.display = isAudioActive ? 'block' : 'none';
+      svgAudioOff.style.display = isAudioActive ? 'none' : 'block';
+
+      if (isAudioActive) {
+        playToneBeep(520, 0.08, 'sine', 0.2);
+        startBgmEngine();
+      } else {
+        stopBgmEngine();
+      }
+    });
+
+    function playToneBeep(freq, duration = 0.12, type = 'sine', gainVal = 0.15) {
+      if (!isAudioActive) return;
+      try {
+        initAudioEngine();
+        if (!audioCtx) return;
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playClickSfx() {
+      playToneBeep(580, 0.07, 'sine', 0.2);
+    }
+
+    function playCorrectSfx() {
+      if (!isAudioActive) return;
+      try {
+        initAudioEngine();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        notes.forEach((f, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now + i * 0.08);
+          gain.gain.setValueAtTime(0.2, now + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.18);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 0.2);
+        });
+      } catch (e) {}
+    }
+
+    function playWrongSfx() {
+      if (!isAudioActive) return;
+      try {
+        initAudioEngine();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.linearRampToValueAtTime(110, now + 0.22);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      } catch (e) {}
+    }
+
+    function playFanfareReward() {
+      if (!isAudioActive) return;
+      try {
+        initAudioEngine();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const score = [
+          { f: 523.25, t: 0 },
+          { f: 659.25, t: 0.12 },
+          { f: 783.99, t: 0.24 },
+          { f: 1046.50, t: 0.40 }
+        ];
+        score.forEach(n => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          gain.gain.setValueAtTime(0.25, now + n.t);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + 0.32);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + 0.35);
+        });
+      } catch (e) {}
+    }
+
+    // Melodi Musik Latar BGM
+    const bgmNotes = [
+      { m: 523.25, b: 130.81 },
+      { m: 659.25, b: 196.00 },
+      { m: 783.99, b: 130.81 },
+      { m: 659.25, b: 196.00 },
+      { m: 698.46, b: 174.61 },
+      { m: 880.00, b: 220.00 },
+      { m: 783.99, b: 174.61 },
+      { m: 659.25, b: 220.00 }
+    ];
+
+    function startBgmEngine() {
+      stopBgmEngine();
+      bgmStep = 0;
+      bgmIntervalTimer = setInterval(() => {
+        if (!isAudioActive || !audioCtx) return;
+        const note = bgmNotes[bgmStep];
+        const now = audioCtx.currentTime;
+
+        // Melodi Sine Halus
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(note.m, now);
+        gain.gain.setValueAtTime(0.035, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.25);
+
+        // Bass Triangle
+        const oscB = audioCtx.createOscillator();
+        const gainB = audioCtx.createGain();
+        oscB.type = 'triangle';
+        oscB.frequency.setValueAtTime(note.b, now);
+        gainB.gain.setValueAtTime(0.025, now);
+        gainB.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
+        oscB.connect(gainB);
+        gainB.connect(audioCtx.destination);
+        oscB.start(now);
+        oscB.stop(now + 0.3);
+
+        bgmStep = (bgmStep + 1) % bgmNotes.length;
+      }, 360);
+    }
+
+    function stopBgmEngine() {
+      if (bgmIntervalTimer) {
+        clearInterval(bgmIntervalTimer);
+        bgmIntervalTimer = null;
+      }
+    }
+
+    /* =========================================================
+       2. MANAJEMEN NAVIGASI & SPA SCREENS
+       ========================================================= */
+    const screenMap = {
+      home: document.getElementById('screen-home'),
+      materi: document.getElementById('screen-materi'),
+      lab: document.getElementById('screen-lab'),
+      quiz: document.getElementById('screen-quiz'),
+      result: document.getElementById('screen-result'),
+      guide: document.getElementById('screen-guide')
+    };
+
+    const btnHomeNav = document.getElementById('btn-home-nav');
+
+    function goToScreen(targetId) {
+      playClickSfx();
+      initAudioEngine();
+      if (isAudioActive && !bgmIntervalTimer) {
+        startBgmEngine();
+      }
+
+      Object.values(screenMap).forEach(sc => {
+        if (sc) sc.classList.remove('active');
+      });
+
+      const activeScreen = document.getElementById(targetId);
+      if (activeScreen) {
+        activeScreen.classList.add('active');
+      }
+
+      btnHomeNav.style.display = (targetId === 'screen-home') ? 'none' : 'inline-flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    btnHomeNav.addEventListener('click', () => goToScreen('screen-home'));
+
+    /* =========================================================
+       3. LOGIKA MATERI (5 TAB STEP)
+       ========================================================= */
+    let currentMateriStep = 0;
+    const maxMateriSteps = 5;
+
+    function switchMateriTab(idx) {
+      playClickSfx();
+      currentMateriStep = idx;
+
+      const pills = document.querySelectorAll('.tab-pill');
+      pills.forEach((p, i) => {
+        p.classList.toggle('active', i === idx);
+      });
+
+      for (let i = 0; i < maxMateriSteps; i++) {
+        const pane = document.getElementById(`materi-pane-${i}`);
+        if (pane) pane.style.display = (i === idx) ? 'block' : 'none';
+      }
+
+      const btnPrev = document.getElementById('btn-prev-tab');
+      const btnNext = document.getElementById('btn-next-tab');
+      if (btnPrev) btnPrev.style.visibility = (currentMateriStep === 0) ? 'hidden' : 'visible';
+      if (btnNext) btnNext.textContent = (currentMateriStep === maxMateriSteps - 1) ? 'Selesai Membaca' : 'Topik Berikutnya';
+    }
+
+    function navigateMateri(delta) {
+      const target = currentMateriStep + delta;
+      if (target >= 0 && target < maxMateriSteps) {
+        switchMateriTab(target);
+      } else if (target >= maxMateriSteps) {
+        goToScreen('screen-lab');
+      }
+    }
+
+    /* =========================================================
+       4. LOGIKA LABORATORIUM SIMULASI INTERAKTIF
+       ========================================================= */
+    const simState = {
+      sun: false,
+      water: false,
+      co2: false
+    };
+
+    function toggleSimElement(elem) {
+      playClickSfx();
+      simState[elem] = !simState[elem];
+
+      const btn = document.getElementById(`btn-elem-${elem}`);
+      if (btn) btn.classList.toggle('active', simState[elem]);
+
+      if (elem === 'sun') {
+        const sunRays = document.getElementById('sim-sun-rays');
+        if (sunRays) sunRays.classList.toggle('active', simState.sun);
+        const sunFace = document.getElementById('sim-sun-face');
+        if (sunFace) sunFace.setAttribute('fill', simState.sun ? '#f59e0b' : '#cbd5e1');
+      } else if (elem === 'water') {
+        const waterGroup = document.getElementById('sim-water-group');
+        if (waterGroup) waterGroup.classList.toggle('active', simState.water);
+      } else if (elem === 'co2') {
+        const co2Group = document.getElementById('sim-co2-group');
+        if (co2Group) co2Group.classList.toggle('active', simState.co2);
+      }
+
+      evaluateSimReaction();
+    }
+
+    function evaluateSimReaction() {
+      const o2Group = document.getElementById('sim-o2-group');
+      const fruitGroup = document.getElementById('sim-fruit-group');
+      const successCard = document.getElementById('lab-success-card');
+      const leaf1 = document.getElementById('sim-leaf-1');
+      const leaf2 = document.getElementById('sim-leaf-2');
+      const leaf3 = document.getElementById('sim-leaf-3');
+      const soilWet = document.getElementById('sim-soil-wet');
+
+      if (soilWet) {
+        soilWet.setAttribute('fill', simState.water ? '#1e3a8a' : '#451a03');
+      }
+
+      if (simState.sun && simState.water && simState.co2) {
+        // Semua 3 bahan terpenuhi: Reaksi Fotosintesis Sempurna
+        if (o2Group) o2Group.classList.add('active');
+        if (fruitGroup) fruitGroup.classList.add('active');
+        if (successCard) successCard.classList.add('show');
+        if (leaf1) leaf1.setAttribute('fill', '#16a34a');
+        if (leaf2) leaf2.setAttribute('fill', '#16a34a');
+        if (leaf3) leaf3.setAttribute('fill', '#22c55e');
+        playFanfareReward();
+      } else {
+        if (o2Group) o2Group.classList.remove('active');
+        if (fruitGroup) fruitGroup.classList.remove('active');
+        if (successCard) successCard.classList.remove('show');
+        if (leaf1) leaf1.setAttribute('fill', '#a7f3d0');
+        if (leaf2) leaf2.setAttribute('fill', '#a7f3d0');
+        if (leaf3) leaf3.setAttribute('fill', '#bbf7d0');
+      }
+    }
+
+    function resetSimElements() {
+      playClickSfx();
+      simState.sun = false;
+      simState.water = false;
+      simState.co2 = false;
+
+      ['sun', 'water', 'co2'].forEach(item => {
+        const btn = document.getElementById(`btn-elem-${item}`);
+        if (btn) btn.classList.remove('active');
+      });
+
+      const sunRays = document.getElementById('sim-sun-rays');
+      const sunFace = document.getElementById('sim-sun-face');
+      const waterGroup = document.getElementById('sim-water-group');
+      const co2Group = document.getElementById('sim-co2-group');
+      const o2Group = document.getElementById('sim-o2-group');
+      const fruitGroup = document.getElementById('sim-fruit-group');
+      const successCard = document.getElementById('lab-success-card');
+      const soilWet = document.getElementById('sim-soil-wet');
+
+      if (sunRays) sunRays.classList.remove('active');
+      if (sunFace) sunFace.setAttribute('fill', '#cbd5e1');
+      if (waterGroup) waterGroup.classList.remove('active');
+      if (co2Group) co2Group.classList.remove('active');
+      if (o2Group) o2Group.classList.remove('active');
+      if (fruitGroup) fruitGroup.classList.remove('active');
+      if (successCard) successCard.classList.remove('show');
+      if (soilWet) soilWet.setAttribute('fill', '#451a03');
+
+      evaluateSimReaction();
+    }
+
+    /* =========================================================
+       5. BANK 15 SOAL KUIS EVALUASI LENGKAP KELAS V SD
+       ========================================================= */
+    const masterQuestions = [
+      {
+        question: "1. Tempat terjadinya proses fotosintesis pada sebagian besar tumbuhan adalah...",
+        options: [
+          "Daun, tepatnya pada sel kloroplas",
+          "Batang dan kulit pohon",
+          "Ujung akar di dalam tanah",
+          "Mahkota bunga"
+        ],
+        answer: 0,
+        explanation: "Fotosintesis berlangsung di daun, tepatnya di dalam organel sel bernama kloroplas yang kaya akan klorofil."
+      },
+      {
+        question: "2. Zat warna hijau pada daun yang berfungsi menyerap radiasi cahaya matahari adalah...",
+        options: ["Sitoplasma", "Klorofil", "Stomata", "Xilem"],
+        answer: 1,
+        explanation: "Klorofil adalah pigmen warna hijau daun penangkap energi foton dari sinar matahari."
+      },
+      {
+        question: "3. Tumbuhan menyerap gas dari udara bebas untuk bahan fotosintesis, yaitu...",
+        options: ["Oksigen (O₂)", "Nitrogen (N₂)", "Karbon Dioksida (CO₂)", "Helium (He)"],
+        answer: 2,
+        explanation: "Gas Karbon Dioksida (CO₂) diserap melalui pori-pori stomata daun sebagai bahan baku fotosintesis."
+      },
+      {
+        question: "4. Bagian tumbuhan yang bertugas menyerap air dan mineral dari dalam tanah adalah...",
+        options: ["Akar", "Batang", "Daun", "Biji"],
+        answer: 0,
+        explanation: "Akar berfungsi menyerap air dan unsur hara tanah untuk dialirkan menuju daun."
+      },
+      {
+        question: "5. Pori-pori atau celah kecil pada permukaan daun tempat keluar masuknya gas disebut...",
+        options: ["Lentisel", "Kambium", "Stomata", "Kutikula"],
+        answer: 2,
+        explanation: "Stomata (mulut daun) adalah celah mikro tempat masuknya gas CO₂ dan keluarnya gas O₂."
+      },
+      {
+        question: "6. Hasil fotosintesis yang sangat dibutuhkan manusia dan hewan untuk bernapas adalah...",
+        options: ["Karbon Dioksida", "Oksigen (O₂)", "Karbon Monoksida", "Gas Metana"],
+        answer: 1,
+        explanation: "Oksigen (O₂) dilepaskan ke udara bebas dan dimanfaatkan oleh manusia serta hewan untuk bernapas."
+      },
+      {
+        question: "7. Zat makanan berupa gula sederhana hasil fotosintesis dinamakan...",
+        options: ["Glukosa", "Lemak jenuh", "Protein hewani", "Garam dapur"],
+        answer: 0,
+        explanation: "Glukosa adalah gula sederhana sumber energi utama bagi pertumbuhan tanaman."
+      },
+      {
+        question: "8. Jaringan pembuluh yang mengangkut air dari akar menuju daun adalah...",
+        options: ["Pembuluh Floem", "Pembuluh Xilem", "Kambium", "Epidermis"],
+        answer: 1,
+        explanation: "Pembuluh Xilem (pembuluh kayu) bertugas mengangkut air dan mineral dari akar ke daun."
+      },
+      {
+        question: "9. Sumber energi utama yang menggerakkan seluruh proses fotosintesis adalah...",
+        options: ["Api unggun", "Cahaya Matahari", "Lampu baterai", "Panas bumi"],
+        answer: 1,
+        explanation: "Cahaya matahari adalah sumber energi radiasi alami terbesar yang menggerakkan fotosintesis di bumi."
+      },
+      {
+        question: "10. Jika suatu tanaman ditaruh di dalam kardus tertutup dan gelap selama 2 minggu, tanaman akan layu karena...",
+        options: [
+          "Terlalu banyak oksigen",
+          "Tidak mendapatkan cahaya matahari untuk membuat makanan",
+          "Akar membusuk karena kekurangan tanah",
+          "Daun berubah menjadi bunga"
+        ],
+        answer: 1,
+        explanation: "Tanpa cahaya sama sekali, klorofil tidak dapat memasak glukosa sehingga tanaman kehabisan energi dan layu/mati."
+      },
+      {
+        question: "11. Kelebihan hasil fotosintesis disimpan oleh tumbuhan sebagai cadangan makanan dalam bentuk amilum pada...",
+        options: [
+          "Buah, umbi, atau biji",
+          "Ujung duri",
+          "Kulit luar daun yang kering",
+          "Batu di sekitar tanaman"
+        ],
+        answer: 0,
+        explanation: "Kelebihan glukosa disimpan dalam bentuk amilum pada buah (pisang, mangga), umbi (singkong, wortel), atau biji (padi)."
+      },
+      {
+        question: "12. Gas karbon dioksida di udara yang diserap tumbuhan terutama berasal dari...",
+        options: [
+          "Pancaran sinar rembulan",
+          "Pernapasan makhluk hidup dan asap pembakaran",
+          "Air laut yang menguap",
+          "Batuan yang dingin"
+        ],
+        answer: 1,
+        explanation: "Karbon dioksida berasal dari sisa pernapasan manusia/hewan dan asap pembakaran kendaraan/industri."
+      },
+      {
+        question: "13. Reaksi fotosintesis yang tepat di bawah ini adalah...",
+        options: [
+          "Air + Karbon Dioksida + Cahaya Matahari ➔ Glukosa + Oksigen",
+          "Oksigen + Glukosa ➔ Air + Karbon Dioksida",
+          "Air + Oksigen ➔ Karbon Dioksida + Asap",
+          "Tanah + Pupuk ➔ Glukosa + Air"
+        ],
+        answer: 0,
+        explanation: "Reaksi kimia fotosintesis: Air (H₂O) + CO₂ dengan bantuan Cahaya Matahari & Klorofil menghasilkan Glukosa + Oksigen (O₂)."
+      },
+      {
+        question: "14. Fotosintesis umumnya berlangsung paling efektif pada saat...",
+        options: [
+          "Tengah malam gelap gulita",
+          "Hujan lebat di malam hari",
+          "Siang hari saat ada sinar matahari",
+          "Kapan saja tanpa butuh cahaya"
+        ],
+        answer: 2,
+        explanation: "Fotosintesis membutuhkan energi cahaya, sehingga berlangsung secara alami pada siang hari saat sinar matahari bersinar."
+      },
+      {
+        question: "15. Peran penting hutan dan tumbuhan hijau bagi bumi adalah sebagai...",
+        options: [
+          "Penghasil gas beracun",
+          "Produsen makanan dan penghasil oksigen pembersih udara",
+          "Penyebab utama udara panas",
+          "Pengurang cadangan air bersih"
+        ],
+        answer: 1,
+        explanation: "Tumbuhan hijau adalah produsen utama makanan dan penghasil gas oksigen segar yang membersihkan udara bumi."
+      }
+    ];
+
+    let quizCurrentIndex = 0;
+    let quizCorrectCount = 0;
+    let quizWrongCount = 0;
+    let quizRunningScore = 0;
+    let hasAnsweredCurrent = false;
+
+    function startQuizSession() {
+      goToScreen('screen-quiz');
+      quizCurrentIndex = 0;
+      quizCorrectCount = 0;
+      quizWrongCount = 0;
+      quizRunningScore = 0;
+      renderCurrentQuiz();
+    }
+
+    function renderCurrentQuiz() {
+      hasAnsweredCurrent = false;
+      const q = masterQuestions[quizCurrentIndex];
+      const total = masterQuestions.length;
+
+      document.getElementById('quiz-step-indicator').textContent = `Soal ${quizCurrentIndex + 1} dari ${total}`;
+      document.getElementById('quiz-score-badge').textContent = `Nilai: ${quizRunningScore}`;
+      const progress = (quizCurrentIndex / total) * 100;
+      document.getElementById('quiz-progress-fill').style.width = `${progress}%`;
+
+      document.getElementById('quiz-question-title').textContent = q.question;
+
+      const container = document.getElementById('quiz-options-container');
+      container.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((optText, optIdx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerHTML = `
+          <span class="opt-label-circle">${letters[optIdx]}</span>
+          <span>${optText}</span>
+        `;
+        btn.onclick = () => selectQuizOption(optIdx);
+        container.appendChild(btn);
+      });
+
+      const feedback = document.getElementById('quiz-feedback-banner');
+      if (feedback) feedback.classList.remove('show');
+      const btnNext = document.getElementById('btn-next-quiz-item');
+      if (btnNext) btnNext.style.display = 'none';
+    }
+
+    function selectQuizOption(chosenIdx) {
+      if (hasAnsweredCurrent) return;
+      hasAnsweredCurrent = true;
+
+      const q = masterQuestions[quizCurrentIndex];
+      const isCorrect = (chosenIdx === q.answer);
+      const allButtons = document.querySelectorAll('.opt-btn');
+
+      allButtons.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === q.answer) {
+          b.classList.add('correct');
+        } else if (idx === chosenIdx && !isCorrect) {
+          b.classList.add('wrong');
+        }
+      });
+
+      if (isCorrect) {
+        quizCorrectCount++;
+        quizRunningScore += Math.round(100 / masterQuestions.length);
+        playCorrectSfx();
+      } else {
+        quizWrongCount++;
+        playWrongSfx();
+      }
+
+      document.getElementById('quiz-score-badge').textContent = `Nilai: ${quizRunningScore}`;
+
+      const fb = document.getElementById('quiz-feedback-banner');
+      const heading = document.getElementById('quiz-feedback-heading');
+      const detail = document.getElementById('quiz-feedback-detail');
+
+      if (isCorrect) {
+        heading.textContent = 'Jawaban Tepat!';
+        heading.style.color = '#047857';
+      } else {
+        heading.textContent = 'Kurang Tepat, Perhatikan Pembahasan:';
+        heading.style.color = '#b91c1c';
+      }
+      detail.textContent = q.explanation;
+      if (fb) fb.classList.add('show');
+
+      const btnNext = document.getElementById('btn-next-quiz-item');
+      if (btnNext) {
+        btnNext.style.display = 'inline-flex';
+        btnNext.textContent = (quizCurrentIndex === masterQuestions.length - 1) ? 'Lihat Nilai Akhir' : 'Soal Berikutnya';
+      }
+    }
+
+    function handleNextQuestion() {
+      playClickSfx();
+      quizCurrentIndex++;
+      if (quizCurrentIndex < masterQuestions.length) {
+        renderCurrentQuiz();
+      } else {
+        displayFinalResults();
+      }
+    }
+
+    /* =========================================================
+       6. HALAMAN SKOR & EVALUASI AKHIR
+       ========================================================= */
+    function displayFinalResults() {
+      goToScreen('screen-result');
+      playFanfareReward();
+
+      const total = masterQuestions.length;
+      const finalScore = Math.round((quizCorrectCount / total) * 100);
+
+      document.getElementById('final-score-text').textContent = finalScore;
+      document.getElementById('stat-correct-val').textContent = quizCorrectCount;
+      document.getElementById('stat-wrong-val').textContent = quizWrongCount;
+      document.getElementById('stat-percent-val').textContent = `${finalScore}%`;
+
+      const starsContainer = document.getElementById('final-stars-row');
+      const titleEl = document.getElementById('eval-title-text');
+      const descEl = document.getElementById('eval-desc-text');
+
+      if (finalScore >= 80) {
+        // 80 - 100
+        starsContainer.innerHTML = `
+          <svg class="star-svg-item filled" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg class="star-svg-item filled" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg class="star-svg-item filled" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        `;
+        titleEl.textContent = 'Luar Biasa! Pemahaman Sangat Baik';
+        titleEl.style.color = '#047857';
+        descEl.textContent = 'Kamu telah memahami seluruh materi dan mekanisme fotosintesis tumbuhan hijau kelas V SD dengan sangat sempurna!';
+      } else if (finalScore >= 60) {
+        // 60 - 79
+        starsContainer.innerHTML = `
+          <svg class="star-svg-item filled" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg class="star-svg-item filled" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg class="star-svg-item" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        `;
+        titleEl.textContent = 'Bagus! Kamu Sudah Cukup Memahami Fotosintesis';
+        titleEl.style.color = '#0284c7';
+        descEl.textContent = 'Pemahamanmu sudah cukup mantap. Pelajari kembali materi stomata dan reaksi kimia untuk mencapai nilai sempurna!';
+      } else {
+        // < 60
+        starsContainer.innerHTML = `
+          <svg class="star-svg-item filled" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg class="star-svg-item" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg class="star-svg-item" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        `;
+        titleEl.textContent = 'Perlu Belajar Lagi! Silakan Pelajari Kembali Materi';
+        titleEl.style.color = '#b45309';
+        descEl.textContent = 'Jangan berkecil hati! Buka kembali menu materi dan coba lakukan simulasi laboratorium, lalu ulangi kuis evaluasi ini ya!';
+      }
+    }
+
+    // Inisialisasi awal saat dokumen dibuka
+    document.addEventListener('DOMContentLoaded', () => {
+      switchMateriTab(0);
+      document.body.addEventListener('click', () => {
+        initAudioEngine();
+        if (isAudioActive && !bgmIntervalTimer) {
+          startBgmEngine();
+        }
+      }, { once: true });
+    });
+  </script>
+</body>
+</html>
